@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:#160d20;
+ color:white;
+ font-family:Poppins,sans-serif;
+ overflow-x:hidden;
+}
+
+section{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:30px 20px;
+ text-align:center;
+}
+
+.bg{
+ background:
+ radial-gradient(circle at top,#713657 0%,transparent 50%),
+ linear-gradient(145deg,#170e20,#392039,#6b3453);
+}
+
+.content{width:100%;max-width:450px}
+
+.eyebrow{
+ letter-spacing:4px;
+ font-size:10px;
+ color:#f5aeca;
+ margin-bottom:20px;
+}
+
+h1,h2{font-family:'Playfair Display',serif}
+h1{font-size:38px;color:#ffc4dc}
+h2{font-size:29px;color:#ffc4dc;margin-bottom:18px}
+
+p{
+ font-size:13px;
+ line-height:2;
+ color:#f5dce9;
+}
+
+button{
+ background:linear-gradient(100deg,#ff8dbb,#ffd0e1);
+ color:#492039;
+ border:0;
+ border-radius:30px;
+ padding:14px 25px;
+ font-weight:600;
+ font-family:Poppins;
+ cursor:pointer;
+ margin-top:20px;
+ transition:.3s;
+}
+
+button:active{transform:scale(.95)}
+.hidden{display:none!important}
+
+.heart{
+ font-size:60px;
+ animation:pulse 1.4s infinite;
+ margin:25px;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+
+/* AMPL0P */
+
+.envelope-area{
+ height:340px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ perspective:1000px;
+ overflow:visible;
+}
+
+.envelope{
+ position:relative;
+ width:250px;
+ height:155px;
+ background:#d978a0;
+ cursor:pointer;
+ border-radius:5px;
+ box-shadow:0 15px 40px #0006;
+ overflow:visible;
+}
+
+/* SURAT TERSEMBUNYI */
+
+.paper{
+ position:absolute;
+ background:#fff0f5;
+ color:#793d5c;
+ width:220px;
+ height:125px;
+ left:15px;
+ bottom:0;
+ padding:20px;
+ font-family:'Playfair Display',serif;
+ border-radius:5px;
+
+ transform:translateY(0);
+ transition:transform 1s ease;
+
+ z-index:1;
+}
+
+/* BADAN DEPAN */
+
+.front{
+ position:absolute;
+ inset:0;
+ background:#e99ab8;
+ clip-path:polygon(
+  0 0,50% 55%,100% 0,
+  100% 100%,0 100%
+ );
+ z-index:3;
+ pointer-events:none;
+}
+
+/* TUTUP AMPL0P */
+
+.envelope:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:#ffc0d7;
+ clip-path:polygon(0 0,100% 0,50% 65%);
+ transform-origin:top;
+ transition:transform .8s ease;
+ z-index:4;
+}
+
+.envelope:after{
+ content:"❤️";
+ position:absolute;
+ top:65px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:28px;
+ z-index:5;
+ transition:opacity .3s;
+}
+
+/* ANIMASI MEMBUKA */
+
+.envelope.open .paper{
+ transform:translateY(-180px);
+ z-index:5;
+}
+
+.envelope.open:before{
+ transform:rotateX(180deg);
+ z-index:2;
+}
+
+.envelope.open:after{
+ opacity:0;
+}
+
+/* SURAT */
+
+.letter{
+ background:#fff0f5;
+ color:#713b56;
+ border-radius:18px;
+ padding:25px;
+ text-align:left;
+ box-shadow:0 15px 40px #0004;
+}
+
+.letter p{
+ color:#713b56;
+ margin:12px 0;
+}
+
+#typed{min-height:100px;text-align:left}
+
+/* GALERI */
+
+.gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:25px;
+}
+
+.gallery img{
+ width:100%;
+ height:210px;
+ object-fit:cover;
+ border-radius:15px;
+ border:2px solid #f5b5d0;
+}
+
+.gallery img:first-child{
+ grid-column:span 2;
+ height:260px;
+}
+
+/* HATI MELAYANG */
+
+.floating{
+ position:fixed;
+ bottom:-30px;
+ z-index:10;
+ pointer-events:none;
+ animation:float 7s linear forwards;
+}
+
+@keyframes float{
+ to{
+  transform:translateY(-110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+footer{
+ color:#f4b6d0;
+ font-size:11px;
+ margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+
+<section class="bg" id="page1">
+ <div class="content">
+
+  <div class="eyebrow">A SPECIAL WEBSITE FOR YOU OKTAVIA ARRAFI</div>
+
+  <div class="heart">❤️</div>
+
+  <h1>A Little World<br>Made Just For You</h1>
+
+  <br>
+
+  <p>
+   In a world full of people,<br>
+   I'm grateful that I met you.
+  </p>
+
+  <button onclick="start()">
+   Open Your Surprise 💌
+  </button>
+
+  <footer>made with love by dadang, especially for you, oktavia.</footer>
+
+ </div>
+</section>
+
+<!-- PAGE 2 -->
+
+<section class="bg hidden" id="page2">
+ <div class="content">
+
+  <div class="eyebrow">SOMETHING FROM MY HEART</div>
+
+  <h2>A Letter For You</h2>
+
+  <p>
+   ada sesuatu yang bener bener ingin aku sampaikan.
+  </p>
+
+  <div class="envelope-area">
+
+   <div class="envelope" id="envelope"
+        onclick="openEnvelope()">
+
+    <div class="paper">
+     <b>To My Favorite Girl ❤️</b>
+     <br><br>
+     a little letter from my heart...
+    </div>
+
+    <div class="front"></div>
+
+   </div>
+
+  </div>
+
+  <p>tap amplopnya untuk membuka surat.</p>
+
+  <button id="letterBtn" class="hidden"
+          onclick="showLetter()">
+   Read My Letter ❤️
+  </button>
+
+ </div>
+</section>
+
+<!-- PAGE 3 -->
+
+<section class="bg hidden" id="page3">
+ <div class="content">
+
+  <div class="eyebrow">FROM THE BOTTOM OF MY HEART</div>
+
+  <div class="letter">
+
+   <h2 style="text-align:center">
+    I'm Sorry Sayangku Cintaku.
+   </h2>
+
+   <p>Hi, CANTIKK.🫶</p>
+
+   <p id="typed"></p>
+
+   <p>
+    aku sayang banget sama km, dan perasaan km selalu penting buat q. q harap km tau kalo q benar benar nggak mau kehilangan hal baik yang selama ini kita punya. sekali lagi, maaf ya.
+   </p>
+
+   <p>
+    tysm sudah hadir dan memberikan
+    banyak warna dalam hidupku.
+   </p>
+
+   <p>
+    you deserve all the love and happiness
+    in this world.
+   </p>
+
+   <p><b>I love you, my favorite girl(OKTAVIA ARRAFI SEKAR WIJAYA).❤️</b></p>
+
+  </div>
+
+  <button onclick="nextPage(4)">
+   Continue ❤️
+  </button>
+
+ </div>
+</section>
+
+<!-- PAGE 4 -->
+
+<section class="bg hidden" id="page4">
+ <div class="content">
+
+  <div class="eyebrow">OUR LITTLE MEMORIES</div>
+
+  <h2>Our Memories 📸</h2>
+
+  <p>
+   Every picture has a story.<br>
+   And every story has you in it.
+  </p>
+
+  <div class="gallery">
+   <img src="foto1.jpg" alt="Kenangan pertama">
+   <img src="foto2.jpg" alt="Kenangan kedua">
+   <img src="foto3.jpg" alt="Kenangan ketiga">
+  </div>
+
+  <br>
+
+  <p>
+   Semoga masih banyak cerita indah
+   yang bisa kita buat bersama.
+  </p>
+
+  <button onclick="nextPage(5)">
+   One Last Thing 💗
+  </button>
+
+ </div>
+</section>
+
+<!-- PAGE 5 -->
+
+<section class="bg hidden" id="page5">
+ <div class="content">
+
+  <div class="eyebrow">JUST ONE LAST MESSAGE</div>
+
+  <div class="heart">💗</div>
+
+  <h1>You're My<br>Favorite Person.</h1>
+
+  <br>
+
+  <p>
+   aku tidak menjanjikan akan selalu sempurna.
+   tapi aku ingin selalu belajar menjadi
+   seseorang yang lebih baik untuk kita.
+  </p>
+
+  <p style="margin-top:20px">
+   tysm for being part of my life.
+  </p>
+
+  <h2 style="margin-top:30px">I Love You ∞</h2>
+
+  <button onclick="celebrate()">
+   A Little Surprise ❤️
+  </button>
+
+  <div id="ending" class="hidden">
+
+   <h2 style="margin-top:25px">
+    Thank You, Sayang! 💗
+   </h2>
+
+   <p>
+    your feelings matter.
+    I'm sorry, and I'll keep trying
+    to be better.
+   </p>
+
+  </div>
+
+  <footer>
+   forever grateful to have met you.❤️
+  </footer>
+
+ </div>
+</section>
+
+<script>
+
+let current=1;
+let opened=false;
+let typedStarted=false;
+
+function nextPage(n){
+
+ document.getElementById("page"+current)
+ .classList.add("hidden");
+
+ current=n;
+
+ document.getElementById("page"+n)
+ .classList.remove("hidden");
+
+ window.scrollTo(0,0);
+}
+
+function start(){
+
+ const music=document.getElementById("music");
+
+ music.play().catch(()=>{});
+
+ nextPage(2);
+}
+
+/* BUKA AMPLOP */
+
+function openEnvelope(){
+
+ if(opened)return;
+
+ opened=true;
+
+ const envelope=document.getElementById("envelope");
+
+ envelope.classList.add("open");
+
+ setTimeout(()=>{
+
+  document.getElementById("letterBtn")
+  .classList.remove("hidden");
+
+ },1100);
+}
+
+/* BUKA SURAT */
+
+function showLetter(){
+
+ nextPage(3);
+
+ if(!typedStarted){
+  typedStarted=true;
+  typeMessage();
+ }
+}
+
+const message=
+"sayang aku bener bener minta maaf karena udah bikin stiker yang bikin kamu ga mud, aku janji ga bakal ngulanginnya lagi, kalo aku ngulanginnya lagi aku siap kamu apain aja, mw kamu hukum apapun ituu, aku siapp, maafin aku ya sayang, aku bener bener ga akann ngulangin lagi. LOVE U SM";
+
+let index=0;
+
+function typeMessage(){
+
+ if(index<message.length){
+
+  document.getElementById("typed").textContent+=
+  message.charAt(index);
+
+  index++;
+
+  setTimeout(typeMessage,35);
+ }
+}
+
+/* SURPRISE */
+
+function celebrate(){
+
+ document.getElementById("ending")
+ .classList.remove("hidden");
+
+ for(let i=0;i<50;i++){
+  createHeart();
+ }
+}
+
+/* HATI */
+
+function createHeart(){
+
+ const h=document.createElement("div");
+
+ h.className="floating";
+
+ h.innerHTML=["❤️","💕","💗","✨","💖"]
+ [Math.floor(Math.random()*5)];
+
+ h.style.left=Math.random()*100+"vw";
+
+ h.style.fontSize=(15+Math.random()*20)+"px";
+
+ h.style.animationDuration=
+ (4+Math.random()*4)+"s";
+
+ document.body.appendChild(h);
+
+ setTimeout(()=>h.remove(),8000);
+}
+
+setInterval(()=>{
+ if(Math.random()>.4)createHeart();
+},800);
+
+</script>
+
+</body>
+</html>
